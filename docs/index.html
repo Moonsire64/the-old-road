@@ -370,7 +370,7 @@ let SIM_OUTER=false;
       info.textContent=d[1]?`${w}×${h}${s!==1?' · shown at '+Math.round(s*100)+'%':''}`:'';f.focus()}
     addEventListener('resize',apply);apply()})})();
 </script>
-<div id="app"><div id="bst"><div class="lh">Bestiary <span id="bstc"></span><b id="bstx">✕</b></div><div id="bstb"><div id="bgrid"></div><div id="bdet"></div></div></div><div id="stw"><div class="lh">Stats <span>hold or hover a stat for where it comes from</span><b id="stwx">✕</b></div><div id="stwb" class="stgrid"></div></div><div id="clog"><div class="lh">Log <span>hold or hover an entry to see why</span><b id="clogx">✕</b></div><div id="clogt"><b data-t="out">Outgoing</b><b data-t="in">Incoming</b><b data-t="ord">Resolve order</b><b data-t="world">World</b></div><div id="clogl"></div></div><div id="ver">0.70.51</div>
+<div id="app"><div id="bst"><div class="lh">Bestiary <span id="bstc"></span><b id="bstx">✕</b></div><div id="bstb"><div id="bgrid"></div><div id="bdet"></div></div></div><div id="stw"><div class="lh">Stats <span>hold or hover a stat for where it comes from</span><b id="stwx">✕</b></div><div id="stwb" class="stgrid"></div></div><div id="clog"><div class="lh">Log <span>hold or hover an entry to see why</span><b id="clogx">✕</b></div><div id="clogt"><b data-t="out">Outgoing</b><b data-t="in">Incoming</b><b data-t="ord">Resolve order</b><b data-t="world">World</b></div><div id="clogl"></div></div><div id="ver">0.70.52</div>
   <div id="view">
     <canvas id="cv"></canvas>
     <div id="hud">
@@ -15429,9 +15429,7 @@ function startGame(m){DIFF=MODES[m];AU.init();$('#title').style.display='none';$
 let last=performance.now();
 /* the frame loop never stops for an error: it is caught, kept (Dev tools show the last one), and the next frame carries on */
 let LASTERR=null;try{LASTERR=localStorage.getItem('hm_lasterr')}catch(e){}
-/* phones with 90/120Hz screens call this up to twice as often: the game draws at most 60 times a second, which halves the work there */
-let lastDrawn=0;
-function loop(now){if(now-lastDrawn<14.5){requestAnimationFrame(loop);return}lastDrawn=now;try{loopBody(now)}catch(e){const m=(e&&e.message||String(e))+' | '+((e&&e.stack)||'').split('\n').slice(1,4).map(s=>s.trim()).join(' | ');
+function loop(now){try{loopBody(now)}catch(e){const m=(e&&e.message||String(e))+' | '+((e&&e.stack)||'').split('\n').slice(1,4).map(s=>s.trim()).join(' | ');
     if(m!==LASTERR){LASTERR=m;try{localStorage.setItem('hm_lasterr',ver()+' '+m)}catch(_){}console.error(e)}
     if(mode==='trans'&&!TR)mode='world';requestAnimationFrame(loop)}}
 const ver=()=>{const v=document.getElementById('ver');return v?v.textContent:''};
